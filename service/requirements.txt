@@ -1,0 +1,8 @@
+flask
+pandas
+joblib
+scikit-learn
+lightgbm
+ifcopenshell
+python-dotenv
+pytest

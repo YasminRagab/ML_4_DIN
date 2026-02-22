@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+data/input/
+data/output/
+data/logs/
+models/*.joblib
+models/*.cbm
+*.ifc
+.env
+venv/
+*.pyc
+*.pkl
+*.joblib
+.DS_Store

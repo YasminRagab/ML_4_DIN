@@ -1,0 +1,154 @@
+{
+  "standard": "DIN 276",
+  "version": "2018-12",
+  "scope": "KG300 – Bauwerk – Baukonstruktionen (Vertikale Baukonstruktionen 330 & 340)",
+  "hierarchy": {
+    "300": {
+      "label": "Bauwerk – Baukonstruktionen",
+      "level": 1,
+      "children": {
+        "330": {
+          "label": "Außenwände / Vertikale Baukonstruktionen außen",
+          "level": 2,
+          "lage": "außen",
+          "children": {
+            "331": {
+              "label": "Tragende Außenwände",
+              "level": 3,
+              "tragend": true,
+              "lage": "außen",
+              "typ": "wand",
+              "beschreibung": "Standsicherheitsrelevante Außenwände inkl. Abdichtungen und Durchführungen"
+            },
+            "332": {
+              "label": "Nichttragende Außenwände",
+              "level": 3,
+              "tragend": false,
+              "lage": "außen",
+              "typ": "wand",
+              "beschreibung": "Nicht tragende Außenwände inkl. Dämmungen und füllenden Teilen"
+            },
+            "333": {
+              "label": "Außenstützen",
+              "level": 3,
+              "tragend": true,
+              "lage": "außen",
+              "typ": "stütze",
+              "beschreibung": "Stützen, Säulen, Pylone an Außenseiten"
+            },
+            "334": {
+              "label": "Außenwandöffnungen",
+              "level": 3,
+              "lage": "außen",
+              "typ": "öffnung",
+              "beschreibung": "Fenster, Türen, Tore, Glasfassaden inkl. Einbauteile"
+            },
+            "335": {
+              "label": "Außenwandbekleidungen außen",
+              "level": 3,
+              "lage": "außen",
+              "typ": "bekleidung",
+              "seite": "außen",
+              "beschreibung": "Äußere Bekleidungen inkl. Putz-, Dämm- und Schutzschichten"
+            },
+            "336": {
+              "label": "Außenwandbekleidungen innen",
+              "level": 3,
+              "lage": "außen",
+              "typ": "bekleidung",
+              "seite": "innen",
+              "beschreibung": "Innere Bekleidungen von Außenwänden"
+            },
+            "337": {
+              "label": "Elementierte Außenwandkonstruktionen",
+              "level": 3,
+              "lage": "außen",
+              "typ": "elementiert",
+              "beschreibung": "Vorgefertigte Wandkonstruktionen inkl. Türen/Fenster/Bekleidungen"
+            },
+            "338": {
+              "label": "Lichtschutz zur KG 330",
+              "level": 3,
+              "lage": "außen",
+              "typ": "lichtschutz",
+              "beschreibung": "Sonnen-, Sicht- und Blendschutzsysteme"
+            },
+            "339": {
+              "label": "Sonstiges zur KG 330",
+              "level": 3,
+              "lage": "außen",
+              "typ": "sonstiges",
+              "beschreibung": "Gitter, Stoßabweiser, Handläufe etc."
+            }
+          }
+        },
+        "340": {
+          "label": "Innenwände / Vertikale Baukonstruktionen innen",
+          "level": 2,
+          "lage": "innen",
+          "children": {
+            "341": {
+              "label": "Tragende Innenwände",
+              "level": 3,
+              "tragend": true,
+              "lage": "innen",
+              "typ": "wand",
+              "beschreibung": "Standsicherheitsrelevante Innenwände inkl. Abdichtungen"
+            },
+            "342": {
+              "label": "Nichttragende Innenwände",
+              "level": 3,
+              "tragend": false,
+              "lage": "innen",
+              "typ": "wand",
+              "beschreibung": "Nichttragende Innenwände inkl. Dämmungen"
+            },
+            "343": {
+              "label": "Innenstützen",
+              "level": 3,
+              "tragend": true,
+              "lage": "innen",
+              "typ": "stütze",
+              "beschreibung": "Stützen innerhalb des Bauwerks"
+            },
+            "344": {
+              "label": "Innenwandöffnungen",
+              "level": 3,
+              "lage": "innen",
+              "typ": "öffnung",
+              "beschreibung": "Innenliegende Fenster, Türen, Tore inkl. Einbauteile"
+            },
+            "345": {
+              "label": "Innenwandbekleidungen",
+              "level": 3,
+              "lage": "innen",
+              "typ": "bekleidung",
+              "beschreibung": "Putz-, Dämm- und Schutzschichten an Innenwänden"
+            },
+            "346": {
+              "label": "Elementierte Innenwandkonstruktionen",
+              "level": 3,
+              "lage": "innen",
+              "typ": "elementiert",
+              "beschreibung": "Vorgefertigte Innenwände, Falt- und Schiebewände"
+            },
+            "347": {
+              "label": "Lichtschutz zur KG 340",
+              "level": 3,
+              "lage": "innen",
+              "typ": "lichtschutz",
+              "beschreibung": "Innenliegende Sonnenschutzsysteme"
+            },
+            "349": {
+              "label": "Sonstiges zur KG 340",
+              "level": 3,
+              "lage": "innen",
+              "typ": "sonstiges",
+              "beschreibung": "Gitter, Stoßabweiser, Handläufe etc."
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DIN276 AI Classifier</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial;
+            background: linear-gradient(135deg, #eef2f7, #f8fbff);
+            padding: 60px;
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            width: 750px;
+            margin: auto;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+
+        input[type="file"] {
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: #2c7be5;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #1a5fd0;
+        }
+
+        button:disabled {
+            background: #a0b4d6;
+            cursor: not-allowed;
+        }
+
+        .summary {
+            margin-top: 30px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .distribution {
+            margin-top: 15px;
+            columns: 2;
+        }
+
+        .download-buttons {
+            margin-top: 20px;
+        }
+
+        /* Progress bar */
+        .progress-container {
+            margin-top: 20px;
+            height: 8px;
+            background: #e1e6ef;
+            border-radius: 5px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #2c7be5, #00c6ff);
+            animation: loading 2s infinite;
+        }
+
+        @keyframes loading {
+            0% { width: 0%; }
+            50% { width: 80%; }
+            100% { width: 0%; }
+        }
+
+        .success {
+            color: #2ecc71;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>DIN276 AI Classifier</h1>
+
+    <form id="uploadForm">
+        <input type="file" id="fileInput" required>
+        <br>
+        <button id="submitBtn" type="submit">Upload & Classify</button>
+    </form>
+
+    <div class="progress-container" id="progressContainer">
+        <div class="progress-bar"></div>
+    </div>
+
+    <div id="result"></div>
+</div>
+
+<script>
+const form = document.getElementById('uploadForm');
+const resultDiv = document.getElementById('result');
+const submitBtn = document.getElementById('submitBtn');
+const progressContainer = document.getElementById('progressContainer');
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const fileInput = document.getElementById('fileInput');
+    if (!fileInput.files.length) return;
+
+    const formData = new FormData();
+    formData.append("file", fileInput.files[0]);
+
+    resultDiv.innerHTML = "";
+    submitBtn.disabled = true;
+    progressContainer.style.display = "block";
+
+    const response = await fetch("/classify", {
+        method: "POST",
+        body: formData
+    });
+
+    const data = await response.json();
+
+    progressContainer.style.display = "none";
+    submitBtn.disabled = false;
+
+    if(data.status === "success"){
+
+        resultDiv.innerHTML = `
+            <div class="summary">
+                <h3 class="success">✔ Classification Completed</h3>
+                <p><b>Total Walls:</b> ${data.summary.walls_total}</p>
+                <p><b>ML Predictions:</b> ${data.summary.ml_count}</p>
+                <p><b>Rule Predictions:</b> ${data.summary.rule_count}</p>
+                <p><b>LLM Predictions:</b> ${data.summary.llm_count}</p>
+                <p><b>Average Confidence:</b> ${data.summary.avg_confidence}</p>
+                <p><b>Needs Review:</b> ${data.summary.review_count}</p>
+
+                <h4>Distribution</h4>
+                <div class="distribution">
+                    ${Object.entries(data.summary.distribution)
+                        .map(([kg, count]) => `<div>${kg}: ${count}</div>`)
+                        .join("")}
+                </div>
+
+                <div class="download-buttons">
+                    <a href="/download-ifc/${data.ifc_download}">
+                        <button>Download IFC</button>
+                    </a>
+                    <a href="/download-csv/${data.csv_download}">
+                        <button>Download CSV</button>
+                    </a>
+                </div>
+            </div>
+        `;
+    } else {
+        resultDiv.innerHTML = "<p style='color:red;'>Error occurred.</p>";
+    }
+});
+</script>
+
+</body>
+</html>
